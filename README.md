@@ -2,6 +2,24 @@
 
 Repository for PFAS quantitative calculations and analysis from the University of Utrecht Lab.
 
+The repository includes different calculation workflows:
+
+- **`Quantitative_calc.ipynb`**: standard PFAS quantitative calculations for LC-TQ data.
+- **`Quantitative_linear_branched.ipynb`**: quantitative calculations for linear and branched PFAS isomers, including separate `L-` (linear) and `Br-` (branched) results.
+- **`UVA_Quantitative_calc.ipynb`**: quantitative calculations for data from UVA.
+- **`src/`**: supporting Jupyter notebooks containing the functions used by the calculation notebooks.
+- **`rawdata/`**: raw MassHunter CSV/Excel exports and other input data.
+- **`results/`**: calculated concentrations, recoveries, RSE values, and other analysis outputs.
+
+Supporting Python modules provide compound lists and calibration/expected-concentration configurations:
+
+- `expected_concs.py`
+- `linear_branched_expected_concs.py`
+- `solutions.py`
+- `lin_bran_solutions.py`
+- `analogs_compounds.py`
+- `allowed_recoveries.py`
+
 ## Prerequisites & Setup Guide
 
 ### 1. Download and Install Python
@@ -147,11 +165,6 @@ GitHub Desktop is not officially available for Linux. Use the command-line Git m
 ### 4. Download This Repository
 
 #### Method 1: Using GitHub Desktop (Easiest for Beginners):
-
-### 4. Download This Repository
-
-#### Method 1: Using GitHub Desktop (Easiest for Beginners):
-
 1. Open GitHub Desktop (already installed and signed in from Section 3)
 2. Click **File** → **Clone Repository** (or **Ctrl+Shift+O** on Windows, **Cmd+Shift+O** on macOS)
 3. Click the **URL** tab
@@ -215,15 +228,29 @@ Once you've cloned/downloaded the repository:
 
 ## How to Use
 
-This repository contains PFAS quantitative calculations. Key files:
-- `Quantitative_calc_PFAS_clean2.ipynb` - Main Jupyter notebook for calculations
-- `functions_quantitative.ipynb` - Supporting functions
-- `rawdata/` - Input data files
-- `results/` - Output results
+1. Clone or download the repository.
+2. Install the packages in `requirements.txt` in a Python or Conda environment.
+3. Place the raw instrument export in `rawdata/`.
+4. Open the notebook that matches the analysis:
 
-To run the Jupyter notebook:
+Use:
+
+- `Quantitative_calc.ipynb` for the standard PFAS quantification workflow.
+
 ```bash
 jupyter notebook Quantitative_calc.ipynb
+```
+
+- `Quantitative_linear_branched.ipynb` for linear/branched isomer calculations. This workflow reports and calculates isomer groups separately, for example `L-PFOA` and `Br-PFOA`.
+
+```bash
+jupyter notebook Quantitative_linear_branched.ipynb
+```
+
+- `UVA_Quantitative_calc.ipynb` for quantitative calculations using data from UVA.
+
+```bash
+jupyter notebook UVA_Quantitative_calc.ipynb
 ```
 
 ---
